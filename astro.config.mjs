@@ -1,4 +1,5 @@
 import mdx from "@astrojs/mdx";
+import { unified } from "@astrojs/markdown-remark";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -19,6 +20,7 @@ async function getHighlighter() {
 
 // https://astro.build/config
 export default defineConfig({
+  compressHTML: true,
   site: config.site.base_url ? config.site.base_url : "https://dustinriley.com",
   base: config.site.base_path ? config.site.base_path : "/",
   trailingSlash: config.site.trailing_slash ? "always" : "never",
@@ -40,6 +42,7 @@ export default defineConfig({
     mdx(),
   ],
   markdown: {
+    processor: unified(),
     remarkPlugins: [
       remarkToc,
       [

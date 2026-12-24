@@ -29,13 +29,13 @@ npm run format    # prettier write across the repo (uses prettier-plugin-astro +
 
 There is no test suite and no separate lint command — Prettier is the only automated formatter. `npm run build` runs Astro's type / content checks.
 
-Netlify is the deploy target (`netlify.toml` runs `yarn build` on push; `dist/` is the publish dir). The site is static — no SSR runtime.
+Netlify is the deploy target (`netlify.toml` runs `npm run build` on push; `dist/` is the publish dir). The site is static — no SSR runtime.
 
 ## Architecture
 
 ### Framework + key dependencies
 
-- **Astro 5** with the React, MDX, and sitemap integrations.
+- **Astro 7** with the React, MDX, and sitemap integrations.
 - **Tailwind CSS 4** wired through `@tailwindcss/vite` (no PostCSS config) — see `src/styles/main.css` for the entry that pulls everything together.
 - **Shiki** (`one-dark-pro` theme) for code highlighting in Markdown / MDX.
 - **MDX shortcodes** are auto-imported via `astro-auto-import` (configured in `astro.config.mjs`): `Button`, `Accordion`, `Notice`, `Video`, `Youtube`, `Tabs`, `Tab`. Authors don't need to import them in `.mdx` files.

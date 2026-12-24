@@ -1,8 +1,14 @@
 import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
 import { z } from "zod";
 
 // About collection schema
 const aboutCollection = defineCollection({
+  loader: glob({
+    pattern: "**/*.(md|mdx)",
+    base: "./src/content/about",
+    generateId: ({ entry }) => entry.replace(/\.mdx?$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     meta_title: z.string().optional(),
@@ -13,6 +19,11 @@ const aboutCollection = defineCollection({
 
 // Authors collection schema
 const authorsCollection = defineCollection({
+  loader: glob({
+    pattern: "**/*.(md|mdx)",
+    base: "./src/content/authors",
+    generateId: ({ entry }) => entry.replace(/\.mdx?$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     meta_title: z.string().optional(),
@@ -31,11 +42,16 @@ const authorsCollection = defineCollection({
 
 // Posts collection schema
 const postsCollection = defineCollection({
+  loader: glob({
+    pattern: "**/*.(md|mdx)",
+    base: "./src/content/posts",
+    generateId: ({ entry }) => entry.replace(/\.mdx?$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     meta_title: z.string().optional(),
     description: z.string().optional(),
-    date: z.date().optional(),
+    date: z.coerce.date().optional(),
     image: z.string().optional(),
     image_width: z.number().optional(),
     image_height: z.number().optional(),
@@ -48,6 +64,11 @@ const postsCollection = defineCollection({
 
 // Pages collection schema
 const pagesCollection = defineCollection({
+  loader: glob({
+    pattern: "**/*.(md|mdx)",
+    base: "./src/content/pages",
+    generateId: ({ entry }) => entry.replace(/\.mdx?$/, ""),
+  }),
   schema: z.object({
     id: z.string().optional(),
     title: z.string(),
